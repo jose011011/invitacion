@@ -204,6 +204,8 @@ h2{font:italic 500 2.1rem/1.15 var(--serif);text-wrap:balance}
 .padr h3{align-self:end;font:500 .9rem var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--g3);margin-bottom:6px}
 .mono{font:400 3.6rem/1 var(--names);color:var(--g3);animation:beat 1.6s ease-in-out infinite}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+.mono i{font:italic 500 .5em var(--serif);color:var(--gold);padding:0 .12em;vertical-align:.18em}
+.s-top b i{font:italic 1.1rem var(--serif);color:#E8D48A;padding:0 .1em}
 .sign{font:2.7rem/1.2 var(--names)}
 .ico-home{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-left:.2em;fill:none;stroke:var(--g3);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .credit{margin-top:-40px;padding-top:22px;border-top:1px solid var(--line);text-align:center;font:500 .7rem var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
@@ -245,6 +247,42 @@ h2{font:italic 500 2.1rem/1.15 var(--serif);text-wrap:balance}
 .mnav button{width:48px;height:44px;border-radius:999px;border:1px solid var(--g3);background:transparent;color:var(--g3);font-size:1.4rem;cursor:pointer}
 .mnav button:hover{background:var(--g3);color:#fff}
 .mnav span{font:500 .78rem var(--ui);letter-spacing:.2em;color:var(--muted)}
+
+/* ===== Ayudas animadas ===== */
+/* Deslizar: mano de línea dorada que sube dentro de un medallón, con estela y flechas */
+.scroll-hint{position:fixed;left:0;right:0;bottom:0;z-index:80;display:flex;flex-direction:column;align-items:center;gap:8px;padding:46px 16px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(248,242,226,0),rgba(248,242,226,.92) 45%,rgba(248,242,226,.98));opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .8s,transform .8s}
+.scroll-hint.show{opacity:1;transform:none}
+.sh-badge{position:relative;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFDF6,#F3EAD3);border:1px solid rgba(194,165,94,.75);box-shadow:0 8px 22px rgba(95,123,58,.22),inset 0 0 0 4px rgba(255,255,255,.55);overflow:hidden}
+.sh-badge::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(194,165,94,.5);animation:shpulse 2.2s ease-out infinite}
+@keyframes shpulse{from{transform:scale(.85);opacity:.9}to{transform:scale(1.35);opacity:0}}
+.sh-hand{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-12px 0 0 -14px;fill:rgba(255,253,246,.95);stroke:var(--gold);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;animation:shswipe 2.2s cubic-bezier(.45,0,.3,1) infinite}
+.sh-trail{position:absolute;left:calc(50% - 4px);top:9px;width:1.5px;height:20px;border-radius:2px;background:linear-gradient(180deg,rgba(194,165,94,0),var(--gold));transform-origin:bottom;animation:shtrail 2.2s cubic-bezier(.45,0,.3,1) infinite}
+@keyframes shswipe{0%{transform:translateY(12px);opacity:0}15%{opacity:1}60%{transform:translateY(-8px);opacity:1}80%,100%{transform:translateY(-10px);opacity:0}}
+@keyframes shtrail{0%,20%{transform:scaleY(0);opacity:0}55%{transform:scaleY(1);opacity:.9}85%,100%{transform:scaleY(1);opacity:0}}
+.sh-txt{font:italic 500 1.12rem/1.2 var(--serif);color:var(--g3);text-align:center}
+.sh-txt b{display:block;font:500 .6rem var(--ui);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:5px}
+.sh-chev{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:shchev 1.4s ease-in-out infinite}
+.sh-chev path:last-child{opacity:.45}
+@keyframes shchev{0%,100%{transform:translateY(-3px);opacity:.55}50%{transform:translateY(4px);opacity:1}}
+
+/* Botón de la historia: halo dorado, brillo que recorre y dedo que toca */
+.cta-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
+.cta-btn{position:relative;display:inline-block}
+.cta-halo{position:absolute;inset:0;border-radius:999px;border:1.5px solid rgba(194,165,94,.75);pointer-events:none;animation:ctahalo 2.6s ease-out infinite}
+.cta-halo.d2{animation-delay:1.3s}
+@keyframes ctahalo{from{transform:scale(1);opacity:.85}to{transform:scale(1.18,1.7);opacity:0}}
+.cta{position:relative;overflow:hidden;gap:10px}
+.cta svg{width:16px;height:16px;fill:#E8D48A;flex:0 0 auto}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,250,225,.38) 50%,transparent 65%);transform:translateX(-130%);animation:ctashim 3.2s ease-in-out infinite}
+@keyframes ctashim{55%,100%{transform:translateX(130%)}}
+.cta-hand{position:relative;width:36px;height:36px;margin-top:8px;pointer-events:none;animation:ctatap 2.6s ease-in-out infinite}
+.cta-hand svg{width:100%;height:100%;fill:rgba(255,253,246,.95);stroke:var(--gold);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 4px rgba(95,123,58,.18))}
+.cta-rip{position:absolute;left:12px;top:-3px;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--gold);opacity:0;animation:ctarip 2.6s ease-out infinite}
+@keyframes ctatap{0%,100%{transform:translateY(10px);opacity:.6}40%{transform:translateY(-2px);opacity:1}48%{transform:translateY(0) scale(.92)}58%{transform:translateY(-1px)}}
+@keyframes ctarip{0%,44%{transform:scale(.3);opacity:0}48%{opacity:1}100%{transform:scale(3);opacity:0}}
+.cta-txt{font:italic 1rem var(--serif);color:var(--gold)}
+.cta-wrap.used .cta-halo,.cta-wrap.used .cta-hand,.cta-wrap.used .cta-txt{display:none}
+.cta-wrap.used .cta::after{animation:none}
 
 .music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--g3);font-size:1.2rem;cursor:pointer;box-shadow:0 6px 16px rgba(60,80,30,.25);opacity:0;pointer-events:none;transition:opacity .8s}
 .music.show{opacity:1;pointer-events:auto}
@@ -308,7 +346,7 @@ h2{font:italic 500 2.1rem/1.15 var(--serif);text-wrap:balance}
     <span class="card" id="card">
       <small class="k">INVITACIÓN DE BODA</small>
       <em>Con alegría en el corazón</em>
-      <b class="nm">David<i>&amp;</i>Rebeca</b>
+      <b class="nm">David<i>y</i>Rebeca</b>
       <svg class="br" viewBox="0 0 220 58" aria-hidden="true"><path d="M12 48C48 46 63 20 106 12c35-7 65 3 102 34"/><path d="M48 42c-2-13-13-19-24-17 3 11 11 17 24 17ZM72 29c-1-13-10-20-22-20 2 11 10 18 22 20ZM102 15c-5-11-17-14-28-8 6 10 16 12 28 8ZM132 14c4-12 16-17 28-12-5 11-15 14-28 12ZM164 24c7-10 19-11 29-3-8 9-18 10-29 3ZM184 39c9-7 20-5 27 5-10 6-20 3-27-5Z"/><path class="gold" d="M17 51C67 53 91 26 111 18c38-14 68 0 91 31"/></svg>
       <small class="dt">27 · 12 · 2026</small>
       <span class="sb">Una fecha especial para compartir nuestra historia</span>
@@ -341,8 +379,8 @@ h2{font:italic 500 2.1rem/1.15 var(--serif);text-wrap:balance}
             <path d="M0-46C14-47 22-40 32-36C44-30 47-16 45-2C48 12 42 26 32 35C22 45 8 47-4 46C-18 47-30 40-38 30C-47 18-46 4-45-8C-46-22-36-34-24-40C-16-45-8-45 0-46Z" fill="url(#gWax)"/>
             <circle r="31" fill="none" stroke="#344B1E" stroke-opacity=".55" stroke-width="3"/>
             <circle r="31" fill="none" stroke="#D5E4B0" stroke-opacity=".35" transform="translate(-1 -1)"/>
-            <text y="10" text-anchor="middle" font-family="Great Vibes, cursive" font-size="30" fill="#D7E5B4" opacity=".55" transform="translate(-.8 -.8)">D&amp;R</text>
-            <text y="10" text-anchor="middle" font-family="Great Vibes, cursive" font-size="30" fill="#2F441A" opacity=".7">D&amp;R</text>
+            <text y="10" text-anchor="middle" font-family="Great Vibes, cursive" font-size="28" fill="#D7E5B4" opacity=".55" transform="translate(-.8 -.8)">D<tspan font-family="Cormorant Garamond, serif" font-style="italic" font-size="20" dx="2" dy="-2">y</tspan><tspan dx="2" dy="2">R</tspan></text>
+            <text y="10" text-anchor="middle" font-family="Great Vibes, cursive" font-size="28" fill="#2F441A" opacity=".7">D<tspan font-family="Cormorant Garamond, serif" font-style="italic" font-size="20" dx="2" dy="-2">y</tspan><tspan dx="2" dy="2">R</tspan></text>
             <ellipse cx="-16" cy="-24" rx="13" ry="6" fill="#fff" opacity=".2" transform="rotate(-30 -16 -24)"/>
           </svg>
         </span>
@@ -394,7 +432,7 @@ h2{font:italic 500 2.1rem/1.15 var(--serif);text-wrap:balance}
 <div id="story">
   <canvas id="gl" aria-label="Galaxia de recuerdos de David y Rebeca"></canvas>
   <div class="hud">
-    <div class="s-top"><b>David &amp; Rebeca</b><div class="dots" id="dots"></div></div>
+    <div class="s-top"><b>David <i>y</i> Rebeca</b><div class="dots" id="dots"></div></div>
     <button id="skip" type="button">Saltar historia ›</button>
     <div class="cap" id="cap"><small id="cap-e"></small><p id="cap-t"></p></div>
     <p class="hint">Toca una foto · Arrastra para girar</p>
@@ -405,7 +443,7 @@ h2{font:italic 500 2.1rem/1.15 var(--serif);text-wrap:balance}
 <!-- ===== "Estás cordialmente invitado" ===== -->
 <div id="splash">
   <p class="sp-a">Estás</p><p class="sp-b">cordialmente</p><p class="sp-c">Invitado</p>
-  <p class="sp-d">David &amp; Rebeca · 27 · 12 · 2026</p>
+  <p class="sp-d">David y Rebeca · 27 · 12 · 2026</p>
 </div>
 
 <button class="music" id="music" type="button" aria-label="Reproducir música">♪</button>
@@ -415,6 +453,13 @@ h2{font:italic 500 2.1rem/1.15 var(--serif);text-wrap:balance}
 </audio>
 
 <div id="petals" aria-hidden="true"></div>
+
+<!-- Ayuda: deslizar hacia abajo -->
+<div class="scroll-hint" id="scrollHint" aria-hidden="true">
+  <span class="sh-badge"><i class="sh-trail"></i><svg class="sh-hand" viewBox="0 0 24 24"><path d="M9 13.5V5.5a1.5 1.5 0 0 1 3 0V11M12 11V9.5a1.5 1.5 0 0 1 3 0v2M15 11.5V11a1.5 1.5 0 0 1 3 0v3.5a6 6 0 0 1-6 6h-1.3a5 5 0 0 1-3.8-1.8l-3-3.6a1.5 1.5 0 0 1 2.2-2L9 13.5"/></svg></span>
+  <span class="sh-txt">Desliza hacia arriba<b>para ver la invitación</b></span>
+  <svg class="sh-chev" viewBox="0 0 24 24"><path d="M6 8l6 6 6-6"/><path d="M6 13l6 6 6-6"/></svg>
+</div>
 
 <!-- ===== INVITACIÓN ===== -->
 <main id="main">
@@ -500,13 +545,20 @@ h2{font:italic 500 2.1rem/1.15 var(--serif);text-wrap:balance}
       <button class="chap" type="button" data-c="1"><b>II</b><span>La promesa</span><i>›</i></button>
       <button class="chap" type="button" data-c="2"><b>III</b><span>Para siempre</span><i>›</i></button>
     </div>
-    <button class="btn solid rv" id="story-start" type="button">Descubrir nuestra historia</button>
+    <div class="cta-wrap rv" id="ctaWrap">
+      <span class="cta-btn">
+        <span class="cta-halo" aria-hidden="true"></span><span class="cta-halo d2" aria-hidden="true"></span>
+        <button class="btn solid cta" id="story-start" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg>Descubrir nuestra historia</button>
+      </span>
+      <span class="cta-hand" aria-hidden="true"><i class="cta-rip"></i><svg viewBox="0 0 24 24"><path d="M9 13.5V5.5a1.5 1.5 0 0 1 3 0V11M12 11V9.5a1.5 1.5 0 0 1 3 0v2M15 11.5V11a1.5 1.5 0 0 1 3 0v3.5a6 6 0 0 1-6 6h-1.3a5 5 0 0 1-3.8-1.8l-3-3.6a1.5 1.5 0 0 1 2.2-2L9 13.5"/></svg></span>
+      <small class="cta-txt" aria-hidden="true">toca para comenzar</small>
+    </div>
     <p class="note rv">Entra en nuestra galaxia de recuerdos, toca las fotografías y descubre lo que guardan. También puedes tocar un capítulo para empezar desde ahí.</p>
   </section>
 
   <section>
     <svg class="bq hero" data-v="hero" viewBox="0 0 340 180" aria-hidden="true"></svg>
-    <div class="mono rv" data-r="zoom" aria-hidden="true">D&amp;R</div>
+    <div class="mono rv" data-r="zoom" aria-hidden="true">D<i>y</i>R</div>
     <p class="quote rv">Lo que Dios ha unido, no lo separe el hombre.</p>
     <p class="note rv">Mateo 19:6</p>
     <p class="sign rv">Con todo nuestro amor</p>
@@ -562,6 +614,8 @@ var WORDS=[["Amor","Fe","Juntos"],["Compañero de viaje","Gracias","Familia"],["
 /* ======================================== */
 
 var $=function(i){return document.getElementById(i)};
+// Siempre empezar desde arriba (evita que el navegador restaure una posición vieja al recargar)
+try{if("scrollRestoration"in history)history.scrollRestoration="manual"}catch(e){}
 $("map-iglesia").href=MAP_IGLESIA;$("map-local").href=MAP_LOCAL;
 var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -635,6 +689,17 @@ function stopMusic(){if(musicEl)musicEl.pause();setMusicState(false)}
 musicEl.addEventListener("playing",function(){setMusicState(true)});
 musicEl.addEventListener("pause",function(){setMusicState(false)});
 mbtn.addEventListener("click",function(){musicEl.paused?startMusic():stopMusic()});
+// Pausar la música (y el video) al salir del navegador o apagar la pantalla; reanudar al volver
+var resumeOnShow=false;
+function onHide(){
+  var v=document.querySelector("#mmedia video");if(v)v.pause();
+  if(!musicEl.paused){resumeOnShow=true;musicEl.pause()}
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden)onHide();
+  else if(resumeOnShow){resumeOnShow=false;startMusic()}
+});
+addEventListener("pagehide",onHide);
 
 /* ---------- Confeti de pétalos ---------- */
 var fx=$("fx"),cx=fx.getContext("2d"),ps=[],run=false;
@@ -852,7 +917,7 @@ function endStory(fast){
   },2200);
 }
 $("skip").addEventListener("click",function(){if(S.r){S.ctl.minDistance=0}endStory()});
-$("story-start").addEventListener("click",function(){startStory(0)});
+$("story-start").addEventListener("click",function(){$("ctaWrap").classList.add("used");startStory(0)});
 document.querySelectorAll(".chap").forEach(function(b){b.addEventListener("click",function(){startStory(+b.getAttribute("data-c"))})});
 function showSplash(){
   $("splash").classList.remove("hide");
@@ -861,8 +926,17 @@ function showSplash(){
     document.body.classList.remove("lock");
     $("main").classList.add("on");
     $("splash").classList.add("hide");
-    window.scrollTo(0,0);watch();petals();
+    window.scrollTo({top:0,left:0,behavior:"instant"});watch();petals();scrollHint();
   },RM?800:3000);
+}
+
+/* ---------- Aviso "Desliza" después de la presentación ---------- */
+function scrollHint(){
+  var h=$("scrollHint"),done=false,y0=scrollY;
+  function hide(){if(done)return;done=true;h.classList.remove("show");document.body.classList.remove("hint-on");removeEventListener("scroll",onS)}
+  function onS(){y0=Math.min(y0,scrollY);if(scrollY-y0>40)hide()}
+  h.classList.add("show");document.body.classList.add("hint-on");
+  addEventListener("scroll",onS,{passive:true});
 }
 
 /* ---------- Modal (fotos y video) ---------- */
