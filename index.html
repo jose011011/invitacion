@@ -191,15 +191,37 @@ h2{font:italic 500 2.1rem/1.15 var(--serif);text-wrap:balance}
 .event .place{font:italic 1.4rem/1.3 var(--serif)}
 .event .addr{color:var(--muted);font-size:.95rem}
 .event .btn{margin-top:12px}
+.tl-card{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 20px 18px;box-shadow:0 10px 24px rgba(140,165,90,.15);position:relative}
+.tl-card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(194,165,94,.35);border-radius:16px;pointer-events:none}
 .timeline{list-style:none;margin:0;padding:0;width:100%;position:relative;text-align:left}
-.timeline::before{content:"";position:absolute;left:88px;top:10px;bottom:14px;width:1px;background:var(--green);transform:scaleY(0);transform-origin:top;transition:transform 2.4s ease}
+.timeline::before{content:"";position:absolute;left:74px;top:12px;bottom:16px;width:1.5px;background:var(--g2);transform:scaleY(0);transform-origin:top;transition:transform 2.4s ease}
 .timeline.in::before{transform:none}
-.timeline li{display:grid;grid-template-columns:76px 1fr;column-gap:24px;position:relative;padding-bottom:24px}
+.timeline li{display:grid;grid-template-columns:56px 1fr;column-gap:38px;align-items:start;position:relative;padding-bottom:30px}
 .timeline li:last-child{padding-bottom:0}
-.timeline li::before{content:"";position:absolute;left:83px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--g2);border:2px solid var(--cream)}
-.timeline time{text-align:right;font:500 1.12rem/1.5 var(--serif);color:var(--g3);font-variant-numeric:tabular-nums}
-.timeline strong{font:500 1.3rem/1.4 var(--serif);display:block}
-.timeline span{color:var(--muted);font-size:.92rem;display:block}
+.timeline li::before{content:"";position:absolute;left:69px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--g3);border:3px solid var(--card);box-shadow:0 0 0 1px var(--g2)}
+.timeline .ti{width:48px;height:48px;justify-self:center;fill:none;stroke:var(--g3);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.timeline time{display:block;font:600 1.45rem/1.2 var(--serif);color:var(--g3);font-variant-numeric:lining-nums tabular-nums}
+.timeline strong{display:block;font:600 1rem/1.3 var(--serif);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin-top:2px}
+.timeline span{display:block;color:var(--muted);font:italic 1.02rem/1.35 var(--serif);margin-top:3px}
+.timeline .ti :is(path,circle):not(.sp){stroke-dasharray:1 1.1;stroke-dashoffset:1.05}
+.timeline li.in .ti :is(path,circle):not(.sp){animation:tldraw 1.6s cubic-bezier(.55,.1,.3,1) .35s both}
+@keyframes tldraw{from{stroke-dashoffset:1.05}to{stroke-dashoffset:0}}
+.timeline li::after{content:"";position:absolute;left:69px;top:9px;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--g2);opacity:0;pointer-events:none}
+.timeline li.in::before{animation:tlpop .7s cubic-bezier(.3,1.6,.5,1) .5s both}
+.timeline li.in::after{animation:tlring 1.3s ease-out .6s}
+@keyframes tlpop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+@keyframes tlring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+.timeline .gl-l,.timeline .gl-r{transform-box:view-box}
+.timeline .gl-l{transform-origin:9px 28px}.timeline .gl-r{transform-origin:23px 28px}
+.timeline li.in .gl-l{animation:clinkL 1.1s ease-in-out 1.7s both}
+.timeline li.in .gl-r{animation:clinkR 1.1s ease-in-out 1.7s both}
+.timeline .sp{opacity:0;transform-box:view-box;transform-origin:16px 4px}
+.timeline li.in .sp{animation:spark .9s ease-out 2.15s both}
+@keyframes clinkL{0%{transform:rotate(-14deg)}55%{transform:rotate(3deg)}72%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+@keyframes clinkR{0%{transform:rotate(14deg)}55%{transform:rotate(-3deg)}72%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+@keyframes spark{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
+.tl-rings{display:block;width:180px;height:30px;margin:22px auto 0;fill:none;stroke:var(--g3);stroke-width:1.4}
+.tl-rings circle{stroke:var(--gold);stroke-width:1.8}
 .padr{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;width:100%;font:italic 1.34rem/1.3 var(--serif)}
 .padr h3{align-self:end;font:500 .9rem var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--g3);margin-bottom:6px}
 .mono{font:400 3.6rem/1 var(--names);color:var(--g3);animation:beat 1.6s ease-in-out infinite}
@@ -211,7 +233,11 @@ h2{font:italic 500 2.1rem/1.15 var(--serif);text-wrap:balance}
 .credit{margin-top:-40px;padding-top:22px;border-top:1px solid var(--line);text-align:center;font:500 .7rem var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .credit a{color:inherit;text-decoration:none;display:inline-block;padding:8px 4px;border-radius:10px;transition:color .3s,background .3s}
 .credit a:hover,.credit a:focus-visible{color:var(--g3);background:rgba(168,188,120,.14)}
-.credit b{font:400 1.25rem var(--names);letter-spacing:0;text-transform:none;color:var(--g3);padding:0 .1em}
+.credit .cr-q{margin:0 0 10px;font:italic 1.15rem var(--serif);letter-spacing:0;text-transform:none;color:var(--g3)}
+.credit .cr-name{display:inline;padding:0 .1em;font:600 .98rem var(--ui);font-style:normal;letter-spacing:.06em;color:var(--g3);text-decoration:underline;text-decoration-color:rgba(194,165,94,.5);text-underline-offset:4px}
+.cr-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.cr-links a{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:500 .72rem var(--ui);letter-spacing:.14em}
+.cr-links svg{width:16px;height:16px;fill:none;stroke:var(--g3);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tag{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 .story-preview{position:relative;padding:44px 18px 40px;border:1px solid rgba(194,165,94,.48);border-radius:28px;background:linear-gradient(155deg,rgba(255,252,243,.94),rgba(245,239,219,.82));box-shadow:0 16px 36px rgba(95,123,58,.10);overflow:hidden}
 .story-preview>*:not(.bq){position:relative;z-index:1}
@@ -508,15 +534,17 @@ h2{font:italic 500 2.1rem/1.15 var(--serif);text-wrap:balance}
   <section>
     <p class="eyebrow rv">Cronograma</p>
     <h2 class="rv">Así será nuestro día</h2>
+    <div class="tl-card rv">
     <ol class="timeline" id="timeline">
-      <li class="rv" data-r="left"><time>10:30 am</time><div><strong>Ceremonia en la iglesia</strong><span>Llega temprano y busca tu asiento</span></div></li>
-      <li class="rv" data-r="left"><time>12:00 pm</time><div><strong>Fotos y más fotos</strong><span>Con los novios y la familia</span></div></li>
-      <li class="rv" data-r="left"><time>3:00 pm</time><div><strong>Recepción en el local</strong><span>Te esperamos con los brazos abiertos</span></div></li>
-      <li class="rv" data-r="left"><time>7:00 pm</time><div><strong>Cena</strong><span>Buen provecho, ¡a disfrutar!</span></div></li>
-      <li class="rv" data-r="left"><time>9:00 pm</time><div><strong>Repartición de la torta</strong><span>Un momento dulce para compartir</span></div></li>
-      <li class="rv" data-r="left"><time>9:30 pm</time><div><strong>Despedida a los novios</strong><span>Gracias por acompañarnos</span></div></li>
-      <li class="rv" data-r="left"><time>10:00 pm</time><div><strong>Fin de la fiesta</strong><span>Calabaza, calabaza, cada quien para su casa <svg class="ico-home" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.6V20h13V9.6"/><path d="M10 20v-5.2h4V20"/></svg></span></div></li>
+      <li class="rv" data-r="left"><svg class="ti" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 29h24M8 29V15l8-6 8 6v14M16 9V2.5M13.2 5h5.6M13 29v-5.5a3 3 0 0 1 6 0V29"/></svg><div><time>10:30</time><strong>Ceremonia religiosa</strong><span>Llega temprano y busca tu asiento</span></div></li>
+      <li class="rv" data-r="left"><svg class="ti" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(16 9 27)"><path pathLength="1" d="M5 5h8l-.8 7.5a3.2 3.2 0 0 1-6.4 0ZM9 15.7V27M5.5 27h7"/></g><g transform="rotate(-16 23 27)"><path pathLength="1" d="M19 5h8l-.8 7.5a3.2 3.2 0 0 1-6.4 0ZM23 15.7V27M19.5 27h7"/></g></svg><div><time>15:00</time><strong>Recepción y bienvenida</strong><span>Te esperamos con los brazos abiertos</span></div></li>
+      <li class="rv" data-r="left"><svg class="ti" viewBox="0 0 32 32" aria-hidden="true"><g class="gl-l"><g transform="rotate(16 9 28)"><path pathLength="1" d="M5 7h8l-.8 7.5a3.2 3.2 0 0 1-6.4 0ZM5.4 10.5h7.2M9 17.7V28M5.5 28h7"/></g></g><g class="gl-r"><g transform="rotate(-16 23 28)"><path pathLength="1" d="M19 7h8l-.8 7.5a3.2 3.2 0 0 1-6.4 0ZM19.4 10.5h7.2M23 17.7V28M19.5 28h7"/></g></g><path class="sp" d="M16 1.5v3M12.3 2.6l1.2 2M19.7 2.6l-1.2 2"/></svg><div><time>16:00</time><strong>Brindis</strong><span>Alcemos las copas por el amor</span></div></li>
+      <li class="rv" data-r="left"><svg class="ti" viewBox="0 0 32 32" aria-hidden="true"><circle pathLength="1" cx="16" cy="16" r="7.5"/><circle pathLength="1" cx="16" cy="16" r="4.5"/><path pathLength="1" d="M3 7v5a2 2 0 0 0 4 0V7M5 7v19M28 26V7c-2 1.5-2.6 5-2.6 8.5H28"/></svg><div><time>18:00</time><strong>Cena</strong><span>Buen provecho, ¡a disfrutar!</span></div></li>
+      <li class="rv" data-r="left"><svg class="ti" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M5 28h22M7 28v-6.5h18V28M9.5 21.5V16h13v5.5M12 16v-4.5h8V16M16 11.5V9M16 4.8c-1.2 1.2-1.2 2.4 0 3 1.2-.6 1.2-1.8 0-3ZM7 24.5c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/></svg><div><time>20:00</time><strong>Torta</strong><span>Un momento dulce para compartir</span></div></li>
+      <li class="rv" data-r="left"><svg class="ti" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M16 4l3.5 7.3 8 1.1-5.8 5.6 1.4 8L16 22.3 8.9 26l1.4-8-5.8-5.6 8-1.1Z"/></svg><div><time>21:00</time><strong>Despedida</strong><span>Gracias por acompañarnos. Calabaza, calabaza, cada quien para su casa <svg class="ico-home" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.6V20h13V9.6"/><path d="M10 20v-5.2h4V20"/></svg></span></div></li>
     </ol>
+    <svg class="tl-rings" viewBox="0 0 180 30" aria-hidden="true"><path d="M8 15H68M112 15H172"/><circle cx="83" cy="15" r="9"/><circle cx="97" cy="15" r="9"/></svg>
+    </div>
   </section>
 
   <section>
@@ -524,7 +552,7 @@ h2{font:italic 500 2.1rem/1.15 var(--serif);text-wrap:balance}
     <p class="eyebrow big rv">Nos acompañan</p>
     <div class="padr rv"><h3>Consejeros</h3><h3>Padrinos de torta</h3>
       <span>Doroteo Choquehuanca Yujra</span><span>Romario Choquehuanca Vargas</span>
-      <span>Graciela Salazar Salazar</span><span>Esther M. Mamani Machaca</span></div>
+      <span>Graciela Salazar Cori</span><span>Esther M. Mamani Machaca</span></div>
   </section>
 
   <section>
@@ -566,7 +594,12 @@ h2{font:italic 500 2.1rem/1.15 var(--serif);text-wrap:balance}
     <p class="tag rv">#DavidYRebeca · 27.12.2026</p>
     <svg class="bq hero flip" data-v="hero" viewBox="0 0 340 180" aria-hidden="true"></svg>
   </section>
-  <footer class="credit rv"><a href="https://jose011011.github.io/emet/" target="_blank" rel="noopener">Elaborado por <b>Emet</b> · Agencia de Software</a></footer>
+  <footer class="credit rv">
+    <p class="cr-q">Desarrollado por <a class="cr-name" href="https://jose011011.github.io/" target="_blank" rel="noopener">José Machaca</a></p>
+    <div class="cr-links">
+      <a href="https://wa.me/59164240837?text=Hola%2C%20vi%20la%20invitaci%C3%B3n%20de%20David%20y%20Rebeca%20y%20quiero%20una%20as%C3%AD" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 64240837"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8Z"/><path d="M9.2 8.6c.2-.5.5-.6.8-.6h.5l.9 2-.6.9c.4.9 1.2 1.7 2.3 2.3l.9-.6 2 .9v.5c0 .4-.2.7-.6.9-.9.4-2.3.2-3.9-1.1-1.6-1.3-2.6-3-2.3-4.2Z"/></svg>64240837</a>
+    </div>
+  </footer>
 </main>
 
 <!-- ===== MODAL ===== -->
